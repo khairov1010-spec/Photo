@@ -1,0 +1,26 @@
+   <!DOCTYPE html>
+   <html lang="en">
+   <head>
+       <meta charset="UTF-8">
+       <meta name="viewport" content="width=device-width, initial-scale=1.0">
+       <title>Telegram Web App Camera Test</title>
+   </head>
+   <body>
+       <h1>Тест камеры для Telegram Web App</h1>
+       <video id="video" autoplay style="width: 100%; max-width: 500px;"></video>
+       <button onclick="startCamera()">Включить камеру</button>
+       <script>
+           async function startCamera() {
+               try {
+                   const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+                   document.getElementById("video").srcObject = stream;
+               } catch (err) {
+                   alert("Ошибка доступа к камере: " + err.message);
+               }
+           }
+           // Инициализация Telegram Web App
+           window.Telegram.WebApp.ready();
+       </script>
+   </body>
+   </html>
+   
